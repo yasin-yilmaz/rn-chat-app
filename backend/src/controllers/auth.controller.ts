@@ -21,7 +21,7 @@ export const getMe = async (
     res.status(200).json({ user });
   } catch (error) {
     res.status(500);
-    next();
+    next(error);
   }
 
   // TODO: Add next function
@@ -57,6 +57,6 @@ export const authCallback = async (
     res.json(user);
   } catch (error) {
     res.status(500);
-    next();
+    next(error);
   }
 };
