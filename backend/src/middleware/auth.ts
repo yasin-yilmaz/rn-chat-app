@@ -1,12 +1,11 @@
-import type { Request, Response, NextFunction } from "express";
-
 import { getAuth, requireAuth } from "@clerk/express";
+import type { NextFunction, Request, Response } from "express";
 
 import { User } from "@/models/User.model";
 
 export type TAuthRequest = Request & { userId?: string };
 
-export const ProtectRoute = [
+export const ProtectedRoute = [
   requireAuth(),
   async (req: TAuthRequest, res: Response, next: NextFunction) => {
     try {

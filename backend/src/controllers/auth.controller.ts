@@ -1,8 +1,9 @@
-import type { NextFunction, Response, Request } from "express";
+import { clerkClient, getAuth } from "@clerk/express";
+import type { NextFunction, Request, Response } from "express";
+
+import { User } from "@/models/User.model";
 
 import type { TAuthRequest } from "@/middleware/auth";
-import { User } from "@/models/User.model";
-import { clerkClient, getAuth } from "@clerk/express";
 
 export const getMe = async (
   req: TAuthRequest,
