@@ -27,10 +27,7 @@ export const ProtectRoute = [
 
       next();
     } catch (error) {
-      console.log(
-        `Error in protected route: ${error instanceof Error ? error.message : "Unknown Error"}`,
-      );
-      res.status(500).json({ message: "Internal Server Error" });
+      next(error);
     }
   },
 ];
