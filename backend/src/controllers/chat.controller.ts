@@ -1,4 +1,5 @@
 import type { NextFunction, Response } from "express";
+import { Types } from "mongoose";
 
 import { Chat } from "@/models/Chat.model";
 
@@ -47,6 +48,20 @@ export const getOrCreateChat = async (
       params: { participantId },
     } = req;
 
+    if (!participantId) {
+      return res.status(400).json({ error: "participantId required" });
+    }
+
+    if (Types.ObjectId.isValid(participantId as string)) {
+      return res.status(400).json({ message: "Invalid participantId" });
+    }
+
+    if (participantId === userId) {
+      return res
+        .status(400)
+        .json({ error: "participantId must not same userId" });
+    }
+
     let chat = await Chat.findOne({
       participants: { $all: [userId, participantId] },
     })
@@ -56,6 +71,7 @@ export const getOrCreateChat = async (
     if (!chat) {
       const newChat = new Chat({
         participants: [userId, participantId],
+        lastMessageAt: new Date(),
       });
 
       await newChat.save();
