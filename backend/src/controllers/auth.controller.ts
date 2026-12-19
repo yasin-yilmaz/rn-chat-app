@@ -1,8 +1,9 @@
-import type { NextFunction, Response, Request } from "express";
+import { clerkClient, getAuth } from "@clerk/express";
+import type { NextFunction, Request, Response } from "express";
+
+import { User } from "@/models/User.model";
 
 import type { TAuthRequest } from "@/middleware/auth";
-import { User } from "@/models/User.model";
-import { clerkClient, getAuth } from "@clerk/express";
 
 export const getMe = async (
   req: TAuthRequest,
@@ -12,7 +13,7 @@ export const getMe = async (
   try {
     const userId = req.userId;
 
-    const user = User.findById(userId);
+    const user = await User.findById(userId);
 
     if (!user) {
       return res.status(404).json({ message: "User not found" });
