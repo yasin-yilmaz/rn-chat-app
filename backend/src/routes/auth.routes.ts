@@ -1,5 +1,10 @@
+import { authCallback, getMe } from "@/controllers/auth.controller";
+import { ProtectRoute } from "@/middleware/auth";
 import { Router } from "express";
 
-const chatRouter = Router();
+const authRouter = Router();
 
-export default chatRouter;
+authRouter.get("/me", ProtectRoute, getMe);
+authRouter.post("/callback", authCallback);
+
+export default authRouter;
